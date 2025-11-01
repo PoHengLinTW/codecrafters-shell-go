@@ -31,7 +31,7 @@ func main() {
 		command := raw[0]
 
 		if cmd, ok := builtin.Commands[command]; ok {
-			cmd(raw)
+			cmd(raw[1:])
 		} else {
 			fmt.Fprintf(os.Stdout, "%s: command not found\n", command)
 		}

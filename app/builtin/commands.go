@@ -22,11 +22,11 @@ func Echo(args []string) {
 }
 
 func Exit(args []string) {
-	if len(args) < 2 {
+	if len(args) < 1 {
 		fmt.Println("exit: invalid argument")
 		return
 	}
-	exitCode, err := strconv.Atoi(args[1])
+	exitCode, err := strconv.Atoi(args[0])
 	if err != nil {
 		fmt.Println("exit: invalid argument")
 		return
@@ -35,13 +35,13 @@ func Exit(args []string) {
 }
 
 func Type(args []string) {
-	if len(args) < 2 {
+	if len(args) < 1 {
 		fmt.Println("type: invalid argument")
 		return
 	}
-	if _, ok := Commands[args[1]]; ok {
-		fmt.Printf("%s is a shell builtin\n", args[1])
+	if _, ok := Commands[args[0]]; ok {
+		fmt.Printf("%s is a shell builtin\n", args[0])
 	} else {
-		fmt.Printf("%s: not found\n", args[1])
+		fmt.Printf("%s: not found\n", args[0])
 	}
 }
