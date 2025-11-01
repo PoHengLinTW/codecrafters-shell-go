@@ -11,4 +11,7 @@ var _ = os.Stdout
 
 func main() {
 	fmt.Fprint(os.Stdout, "$ ")
+	var input string
+	fmt.Fscanln(os.Stdin, &input)
+	fmt.Fprintf(os.Stdout, "%s: command not found\n", input)
 }
