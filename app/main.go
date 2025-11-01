@@ -31,8 +31,8 @@ func main() {
 
 		if cmd, ok := builtin.Commands[command]; ok {
 			cmd(args)
-		} else if filePath, err := utils.GetExecutablePath(command); err == nil {
-			cmd := exec.Command(filePath, args...)
+		} else if _, err := utils.GetExecutablePath(command); err == nil {
+			cmd := exec.Command(command, args...)
 			cmd.Stdout = os.Stdout
 			cmd.Stderr = os.Stderr
 			cmd.Run()
