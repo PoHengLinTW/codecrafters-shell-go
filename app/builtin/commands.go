@@ -3,6 +3,7 @@ package builtin
 import (
 	"fmt"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 )
@@ -39,9 +40,24 @@ func Type(args []string) {
 		fmt.Println("type: invalid argument")
 		return
 	}
-	if _, ok := Commands[args[0]]; ok {
-		fmt.Printf("%s is a shell builtin\n", args[0])
-	} else {
-		fmt.Printf("%s: not found\n", args[0])
+
+	command := args[0]
+
+	if _, ok := Commands[command]; ok {
+		fmt.Printf("%s is a shell builtin\n", command)
+		return
 	}
+
+	// Check from PATH
+	paths := strings.Split(os.Getenv("PATH"), ":")
+	for _, path := range paths {
+		filePath := filepath.Join(path, command)
+		// Check if file exists and executable
+		if info, err := os.Stat(filePath); err == nil && !os.IsNotExist(err) && !os.IsPermission(err) && (info.Mode()&0111) != 0 {
+			fmt.Printf("%s is %s\n", command, filePath)
+			return
+		}
+	}
+
+	fmt.Printf("%s: not found\n", command)
 }

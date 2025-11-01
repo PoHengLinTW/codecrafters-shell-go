@@ -9,16 +9,12 @@ import (
 	"github.com/codecrafters-io/shell-starter-go/app/builtin"
 )
 
-// Ensures gofmt doesn't remove the "fmt" and "os" imports in stage 1 (feel free to remove this!)
-var _ = fmt.Fprint
-var _ = os.Stdout
-
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
 
 	for {
 		fmt.Fprint(os.Stdout, "$ ")
-		// Read	
+		// Read
 		scanner.Scan()
 		if scanner.Err() != nil {
 			fmt.Fprintf(os.Stdout, "error: %v\n", scanner.Err())
