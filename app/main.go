@@ -1,8 +1,11 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
 	"os"
+	"strconv"
+	"strings"
 )
 
 // Ensures gofmt doesn't remove the "fmt" and "os" imports in stage 1 (feel free to remove this!)
@@ -10,17 +13,36 @@ var _ = fmt.Fprint
 var _ = os.Stdout
 
 func main() {
+	scanner := bufio.NewScanner(os.Stdin)
+
 	for {
-		// Read
 		fmt.Fprint(os.Stdout, "$ ")
-		var input string
-		fmt.Fscanln(os.Stdin, &input)
+		// Read	
+		scanner.Scan()
+		if scanner.Err() != nil {
+			fmt.Fprintf(os.Stdout, "error: %v\n", scanner.Err())
+			continue
+		}
+		line := scanner.Text()
 
 		// Eval
-		
-		// Print
-		fmt.Fprintf(os.Stdout, "%s: command not found\n", input)
+		raw := strings.Fields(line)
+		command := raw[0]
 
-		// Loop
+		switch command {
+			case "exit":
+				if len(raw) < 2 {
+					fmt.Fprintf(os.Stdout, "exit: invalid argument\n")
+					continue
+				}
+				exitCode, err := strconv.Atoi(raw[1])
+				if err != nil {
+					fmt.Fprintf(os.Stdout, "exit: invalid argument\n")
+					continue
+				}
+				os.Exit(exitCode)
+			default:
+				fmt.Fprintf(os.Stdout, "%s: command not found\n", command)
+		}
 	}
 }
