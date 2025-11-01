@@ -41,6 +41,8 @@ func main() {
 					continue
 				}
 				os.Exit(exitCode)
+			case "echo":
+				fmt.Fprintf(os.Stdout, "%s\n", strings.Join(raw[1:], " "))
 			default:
 				fmt.Fprintf(os.Stdout, "%s: command not found\n", command)
 		}
