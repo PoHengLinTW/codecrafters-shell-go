@@ -3,9 +3,10 @@ package builtin
 import (
 	"fmt"
 	"os"
-	"path/filepath"
 	"strconv"
 	"strings"
+
+	"github.com/codecrafters-io/shell-starter-go/app/utils"
 )
 
 var Commands map[string]func([]string)
@@ -49,15 +50,11 @@ func Type(args []string) {
 	}
 
 	// Check from PATH
-	paths := strings.Split(os.Getenv("PATH"), ":")
-	for _, path := range paths {
-		filePath := filepath.Join(path, command)
-		// Check if file exists and executable
-		if info, err := os.Stat(filePath); err == nil && !os.IsNotExist(err) && !os.IsPermission(err) && (info.Mode()&0111) != 0 {
-			fmt.Printf("%s is %s\n", command, filePath)
-			return
-		}
+	filePath, err := utils.GetExecutablePath(command)
+	if err != nil {
+		fmt.Printf("%s: not found\n", command)
+		return
 	}
 
-	fmt.Printf("%s: not found\n", command)
+	fmt.Printf("%s is %s\n", command, filePath)
 }
