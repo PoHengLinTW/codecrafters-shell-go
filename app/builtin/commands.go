@@ -16,6 +16,7 @@ func init() {
 		"echo": Echo,
 		"exit": Exit,
 		"type": Type,
+		"pwd":  Pwd,
 	}
 }
 
@@ -57,4 +58,13 @@ func Type(args []string) {
 	}
 
 	fmt.Printf("%s is %s\n", command, filePath)
+}
+
+func Pwd(args []string) {
+	dir, err := os.Getwd()
+	if err != nil {
+		fmt.Println("pwd: error getting current directory")
+		return
+	}
+	fmt.Println(dir)
 }
