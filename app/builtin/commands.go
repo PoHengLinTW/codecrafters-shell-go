@@ -76,14 +76,29 @@ func Cd(args []string) {
 		return
 	}
 	dir := args[0]
+
+	if dir == "~" {
+		dir = os.Getenv("HOME")
+	} else if dir == "-" {
+		dir = os.Getenv("OLDPWD")
+	}
+
 	// Check if directory exists
 	if _, err := os.Stat(dir); os.IsNotExist(err) {
 		fmt.Printf("cd: %s: No such file or directory\n", dir)
 		return
 	}
+
 	err := os.Chdir(dir)
 	if err != nil {
 		fmt.Println("cd: error changing directory")
 		return
 	}
+
+	oldPwd, _ := os.Getwd()
+	if oldPwd != dir {
+		os.Setenv("OLDPWD", oldPwd)
+	}
+
+	os.Setenv("PWD", dir)
 }
